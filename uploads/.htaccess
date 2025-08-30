@@ -1,0 +1,18 @@
+# 允许访问视频文件
+<FilesMatch "\.(mp4|avi|mov|wmv|flv|webm)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>
+
+# 设置正确的MIME类型
+AddType video/mp4 .mp4
+AddType video/x-msvideo .avi
+AddType video/quicktime .mov
+AddType video/x-ms-wmv .wmv
+AddType video/x-flv .flv
+AddType video/webm .webm
+
+# 启用视频流式传输
+<IfModule mod_headers.c>
+    Header set Accept-Ranges bytes
+</IfModule>
